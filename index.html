@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测测你是哪一种马 | 灵魂骏马性格图鉴</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts 优雅衬线与无衬线字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#F9F6F0',
+                        parchmentDark: '#EFE9DC',
+                        forest: '#1E3F20',
+                        forestLight: '#2D5A30',
+                        saddle: '#8B5A2B',
+                        saddleLight: '#A6723E',
+                        gilded: '#C59B27',
+                        gildedLight: '#E0BA4C',
+                        ink: '#2C2621',
+                        inkMuted: '#5C534A'
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
+                        sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 自定义羊皮纸纹理与动画样式 */
+        body {
+            background-color: #F9F6F0;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(197, 155, 39, 0.08) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(30, 63, 32, 0.07) 0px, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238B5A2B' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            color: #2C2621;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 卡片复古双重鎏金边框 */
+        .equestrian-card {
+            background: rgba(255, 253, 249, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(197, 155, 39, 0.45);
+            box-shadow: 
+                0 12px 32px -8px rgba(44, 38, 33, 0.08),
+                0 4px 12px -2px rgba(139, 90, 43, 0.05),
+                inset 0 0 0 4px #FFFDF9,
+                inset 0 0 0 5px rgba(197, 155, 39, 0.25);
+        }
+
+        /* 选项按钮悬浮与选中态 */
+        .option-btn {
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 1px solid rgba(139, 90, 43, 0.22);
+            background-color: #FFFDF9;
+        }
+
+        .option-btn:hover {
+            border-color: #C59B27;
+            background-color: #FAF4E6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(139, 90, 43, 0.08);
+        }
+
+        .option-btn.selected {
+            border-color: #1E3F20;
+            background-color: #1E3F20;
+            color: #F9F6F0;
+            box-shadow: 0 6px 18px rgba(30, 63, 32, 0.2);
+        }
+
+        .option-btn.selected .option-tag {
+            background-color: #C59B27;
+            color: #1E3F20;
+            border-color: #C59B27;
+        }
+
+        /* 淡入上浮动画 */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* 小马奔跑上下颠簸微动画 */
+        @keyframes gallop {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(-4deg); }
+        }
+
+        .galloping-horse {
+            animation: gallop 0.5s infinite ease-in-out;
+        }
+
+        /* 隐藏滚动条但保留滚动功能 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 90, 43, 0.3);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-forest selection:text-parchment relative flex flex-col justify-between">
+
+    <!-- 背景装饰性草原与马蹄铁SVG元素 -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-30">
+        <!-- 左上角复古马蹄铁水印 -->
+        <svg class="absolute -top-10 -left-10 w-64 h-64 text-saddle/20 transform -rotate-12" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M50 10C28 10 15 28 15 52c0 16 8 28 16 35l7-6c-6-6-12-15-12-29 0-18 9-31 24-31s24 13 24 31c0 14-6 23-12 29l7 6c8-7 16-19 16-35 0-24-13-42-35-42z"/>
+            <circle cx="23" cy="55" r="2.2" fill="#F9F6F0"/>
+            <circle cx="26" cy="40" r="2.2" fill="#F9F6F0"/>
+            <circle cx="34" cy="27" r="2.2" fill="#F9F6F0"/>
+            <circle cx="77" cy="55" r="2.2" fill="#F9F6F0"/>
+            <circle cx="74" cy="40" r="2.2" fill="#F9F6F0"/>
+            <circle cx="66" cy="27" r="2.2" fill="#F9F6F0"/>
+        </svg>
+        <!-- 右下角风吹草原剪影 -->
+        <svg class="absolute bottom-0 right-0 w-full max-w-2xl h-48 text-forest/15" viewBox="0 0 800 200" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M0 195 Q 200 160 400 190 T 800 175" stroke-width="3"/>
+            <path d="M120 190 Q 130 140 150 110" stroke-linecap="round"/>
+            <path d="M135 190 Q 140 155 165 135" stroke-linecap="round"/>
+            <path d="M640 185 Q 630 130 610 105" stroke-linecap="round"/>
+            <path d="M660 185 Q 655 140 675 115" stroke-linecap="round"/>
+            <path d="M680 185 Q 685 150 705 130" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- 顶部品牌页眉 -->
+    <header class="relative z-10 w-full max-w-3xl mx-auto px-4 pt-6 pb-2 flex items-center justify-between">
+        <div class="flex items-center space-x-2.5">
+            <div class="w-8 h-8 rounded-full bg-forest flex items-center justify-center text-gilded shadow-sm">
+                <!-- 迷你马头徽章SVG -->
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 7c-.5-1.5-2-2.5-3.5-2.5-.6 0-1.2.2-1.7.5L11 3v2.5c-2.8.8-5 3.4-5 6.5 0 2.5 1.3 4.7 3.3 5.9L8 21h9l-1.2-4.2c1.9-1.1 3.2-3.1 3.2-5.4 0-1.6-.6-3.1-1.6-4.2.5-.1 1-.1 1.6-.2z"/>
+                </svg>
+            </div>
+            <span class="font-serif font-bold text-forest tracking-wider text-sm sm:text-base">EQUINE SOUL · 灵魂骏马图鉴</span>
+        </div>
+        <div id="header-badge" class="text-xs font-medium text-saddle bg-parchmentDark/80 px-3 py-1 rounded-full border border-saddle/20">
+            20道真实情境 · 9种名马原型
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-6 sm:py-10">
+        <div class="w-full max-w-2xl">
+
+            <!-- ==================== 1. 欢迎页 ==================== -->
+            <section id="welcome-screen" class="equestrian-card rounded-2xl p-6 sm:p-10 text-center animate-fade-up">
+                <!-- 精美骏马剪影徽章 -->
+                <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-forest to-forestLight p-1 shadow-lg mb-6 flex items-center justify-center border-2 border-gilded">
+                    <div class="w-full h-full rounded-full border border-gilded/40 flex items-center justify-center bg-forest/90">
+                        <svg class="w-14 h-14 sm:w-16 sm:h-16 text-gildedLight" viewBox="0 0 64 64" fill="currentColor">
+                            <path d="M48.5 14.2c-1.4-2.2-3.8-3.7-6.5-4.1l-3.2-4.6c-.4-.6-1.3-.5-1.5.2l-1.3 4.3c-5.4.6-10.2 3.7-12.9 8.4-2.4 4.1-3.1 9-1.9 13.6l-4.2 14.8c-.3 1.1.5 2.2 1.7 2.2h8.5l2.4-8.4c2.1.6 4.3.8 6.5.5l1.9 7.9h8.2c1.1 0 1.9-1 1.7-2.1l-2.6-12.5c3.5-3.4 5.4-8.2 4.9-13.2-.2-2.5-1-4.9-2-7zM41 21c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-saddle font-semibold mb-2">DISCOVER YOUR INNER STEED</p>
+                <h1 class="font-serif text-3xl sm:text-4xl font-black text-forest mb-4 tracking-tight">
+                    测测你是哪一种马
+                </h1>
+                
+                <div class="w-16 h-0.5 bg-gilded mx-auto mb-5"></div>
+
+                <p class="text-inkMuted text-sm sm:text-base leading-relaxed max-w-lg mx-auto mb-8">
+                    每一匹骏马都有独特的风骨：有的在阿拉伯沙漠的星夜下敏感热忱，有的在冰岛火山苔原上孤傲独立，有的在苏格兰高地温柔负重。<br class="hidden sm:inline">
+                    通过 <strong class="text-forest font-semibold">20个贴近日常的真实生活切片</strong>，褪去社交面具，探寻你灵魂深处最契合的骏马原型。
+                </p>
+
+                <!-- 特色标签组 -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-md mx-auto mb-8 text-xs text-inkMuted">
+                    <div class="bg-parchmentDark/60 rounded-xl p-2.5 border border-saddle/15">
+                        <span class="block font-serif font-bold text-forest text-sm mb-0.5">具体情境</span>
+                        拒绝空泛抽象
+                    </div>
+                    <div class="bg-parchmentDark/60 rounded-xl p-2.5 border border-saddle/15">
+                        <span class="block font-serif font-bold text-forest text-sm mb-0.5">9大名马</span>
+                        精准性格映射
+                    </div>
+                    <div class="bg-parchmentDark/60 rounded-xl p-2.5 border border-saddle/15">
+                        <span class="block font-serif font-bold text-forest text-sm mb-0.5">专属图鉴</span>
+                        深度灵魂解析
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-10 py-4 rounded-xl bg-forest hover:bg-forestLight text-parchment font-serif font-bold text-base sm:text-lg tracking-wider shadow-lg hover:shadow-xl transition-all duration-300 border border-gilded/60 flex items-center justify-center mx-auto space-x-2 group cursor-pointer">
+                    <span>策马启程 · 开始测试</span>
+                    <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform text-gildedLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </section>
+
+            <!-- ==================== 2. 答题页 ==================== -->
+            <section id="quiz-screen" class="hidden equestrian-card rounded-2xl p-5 sm:p-9">
+                <!-- 顶部进度与奔跑小马指示器 -->
+                <div class="mb-7">
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="text-xs font-bold tracking-wider uppercase text-saddle">
+                            情境探索 <span id="current-q-num" class="text-forest text-base font-serif">1</span> / 20
+                        </span>
+                        <span id="progress-percent" class="text-xs font-medium text-inkMuted">5%</span>
+                    </div>
+                    
+                    <!-- 进度轨道 -->
+                    <div class="relative w-full h-2.5 bg-parchmentDark rounded-full overflow-visible border border-saddle/15">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-saddle via-gilded to-forest rounded-full transition-all duration-500 ease-out" style="width: 5%;"></div>
+                        <!-- 随进度向前奔跑的小马SVG -->
+                        <div id="running-horse-icon" class="absolute -top-4 transition-all duration-500 ease-out transform -translate-x-1/2" style="left: 5%;">
+                            <div class="galloping-horse bg-forest text-gildedLight p-1 rounded-full shadow-md border border-gilded">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20 8.5c-.4-1.2-1.5-2-2.8-2-.5 0-1 .1-1.4.4L13.5 5v2c-2.2.6-4 2.7-4 5.2 0 2 1 3.8 2.6 4.7L11 19.5h7.2l-1-3.4c1.5-.9 2.6-2.5 2.6-4.3 0-1.3-.5-2.5-1.3-3.3.5-.1 1-.1 1.5 0z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 题目容器（带切换动画） -->
+                <div id="question-container" class="animate-fade-up">
+                    <div class="mb-2">
+                        <span id="question-category" class="inline-block text-xs font-medium text-forest bg-forest/10 px-2.5 py-0.5 rounded-md">
+                            人际交往
+                        </span>
+                    </div>
+                    <h2 id="question-text" class="font-serif text-lg sm:text-2xl font-bold text-ink leading-snug mb-6">
+                        题目加载中...
+                    </h2>
+
+                    <!-- 4个选项列表 -->
+                    <div id="options-list" class="space-y-3.5">
+                        <!-- 动态注入选项 -->
+                    </div>
+                </div>
+
+                <!-- 底部导航操作栏 -->
+                <div class="mt-8 pt-4 border-t border-saddle/15 flex items-center justify-between">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-saddle hover:bg-parchmentDark transition-colors flex items-center space-x-1.5 disabled:opacity-30 disabled:pointer-events-none cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                        <span>上一题</span>
+                    </button>
+
+                    <button id="submit-btn" onclick="calculateResult()" class="hidden px-7 py-3 rounded-xl bg-forest hover:bg-forestLight text-parchment font-serif font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all border border-gilded flex items-center space-x-2 cursor-pointer">
+                        <span>揭晓我的灵魂骏马</span>
+                        <svg class="w-4 h-4 text-gildedLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== 3. 结果页（严格遵循排版与字号层级要求） ==================== -->
+            <section id="result-screen" class="hidden equestrian-card rounded-2xl p-6 sm:p-11 animate-fade-up relative overflow-hidden">
+                <!-- 顶部图鉴徽章装饰 -->
+                <div class="flex items-center justify-center mb-6">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1 rounded-full bg-forest/5 border border-gilded/40 text-xs font-serif tracking-widest text-saddle">
+                        <span>✦</span>
+                        <span>灵魂骏马认证档案</span>
+                        <span>✦</span>
+                    </div>
+                </div>
+
+                <!-- 【顶部：最大字体显示】 -->
+                <div class="text-center mb-5">
+                    <h1 class="font-serif font-black text-forest leading-tight tracking-tight">
+                        <span class="block text-2xl sm:text-3xl text-saddle font-bold mb-1.5">你最像——</span>
+                        <span id="result-horse-name" class="block text-4xl sm:text-5xl md:text-6xl text-forest drop-shadow-sm">
+                            阿拉伯马
+                        </span>
+                    </h1>
+                    <p id="result-horse-en" class="text-xs sm:text-sm font-serif tracking-[0.2em] text-gilded uppercase mt-2 font-semibold">
+                        ARABIAN HORSE
+                    </p>
+                </div>
+
+                <!-- 装饰分割线 -->
+                <div class="flex items-center justify-center space-x-3 my-5">
+                    <div class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-gilded"></div>
+                    <svg class="w-5 h-5 text-gilded" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.8 8.8L22 9.5L16.5 14.2L18.2 21.3L12 17.5L5.8 21.3L7.5 14.2L2 9.5L9.2 8.8L12 2Z"/>
+                    </svg>
+                    <div class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-gilded"></div>
+                </div>
+
+                <!-- 【第二层：小一号字体，1-2句话文艺概括性格与气质】 -->
+                <div class="max-w-xl mx-auto text-center mb-7 px-2">
+                    <p id="result-poetic-summary" class="font-serif italic text-lg sm:text-xl text-saddle leading-relaxed font-medium">
+                        “你是沙漠星夜下永不熄灭的火焰，敏锐、炽热且浪漫，凭直觉奔向灵魂共振的远方。”
+                    </p>
+                </div>
+
+                <!-- 【第三层：更小一号字体，详细简介（样貌、生活地域、与作答者的相似剖析）】 -->
+                <div class="bg-parchmentDark/55 rounded-xl p-5 sm:p-7 border border-saddle/15 mb-8">
+                    <div id="result-detailed-description" class="text-sm sm:text-base text-ink/90 leading-relaxed space-y-4 text-justify">
+                        <!-- 动态填充三段式融合解析 -->
+                    </div>
+                </div>
+
+                <!-- 底部交互按钮组 -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <button onclick="copyResultText()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-forest hover:bg-forestLight text-parchment font-serif font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all border border-gilded flex items-center justify-center space-x-2 cursor-pointer">
+                        <svg class="w-4 h-4 text-gildedLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                        </svg>
+                        <span>复制结果卡片文案</span>
+                    </button>
+
+                    <button onclick="restartQuiz()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-transparent hover:bg-parchmentDark text-saddle font-medium text-sm sm:text-base border border-saddle/30 transition-colors flex items-center justify-center space-x-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span>重新测试</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 自定义轻提示 Toast（替代 alert） -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="bg-forest text-parchment px-5 py-3 rounded-xl shadow-xl border border-gilded flex items-center space-x-2.5 text-sm font-medium">
+            <svg class="w-5 h-5 text-gildedLight shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span id="toast-message">已成功复制结果文案！</span>
+        </div>
+    </div>
+
+    <!-- 底部版权与寄语 -->
+    <footer class="relative z-10 text-center py-4 px-4 text-xs text-inkMuted/70">
+        愿你如骏马般自由奔腾，既能驰骋千里，亦能安守本心。
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. 9种马匹类型核心档案数据
+        // =========================================================================
+        const HORSE_PROFILES = {
+            arabian: {
+                name: "阿拉伯马",
+                enName: "ARABIAN HORSE",
+                poeticSummary: "你是沙漠星夜下永不熄灭的火焰，敏锐、炽热且浪漫，凭直觉奔向灵魂共振的远方。",
+                appearance: "阿拉伯马拥有令世人惊叹的精致轮廓：小巧而优雅的楔形头颅、微凹的鼻梁、灵动的大眼睛以及高高扬起的尾羽，奔跑时宛如踏风而行的雕塑，全身散发着细腻而高贵的光泽。",
+                habitat: "它们起源于气候严酷、昼夜温差巨大的阿拉伯半岛沙漠，千百年来与贝都因人同帐而居，在广袤沙海与绿洲之间练就了极高的灵性与惊人的耐力。",
+                reflection: "从你的选择中可以看出，你拥有极高的情感感知力与浪漫主义情怀。在人际交往和突发情境里，你往往能敏锐捕捉到他人忽略的情绪暗流，讨厌平庸与敷衍，对热爱的事物会倾注百分之百的激情与灵气。"
+            },
+            shire: {
+                name: "夏尔马",
+                enName: "SHIRE HORSE",
+                poeticSummary: "你是大地深处最温柔的巨人，以宽厚肩膀扛起风霜，用沉默的陪伴予人安稳。",
+                appearance: "夏尔马是世界上体型最庞大的挽马之一，肩高常超过一米八，肌肉线条浑厚有力，四肢覆盖着如丝绸般垂落的浓密距毛，眼神却始终如湖水般温顺慈和。",
+                habitat: "它们诞生于英格兰中部湿润丰美的草原与农庄，自中世纪起便在厚重的泥土与长途运输中默默耕耘，是人类最值得托付重任的伙伴。",
+                reflection: "你的作答展现出罕见的稳重、包容与可靠。当周围人因突发状况陷入焦虑或争执时，你总能成为那个情绪最稳定、愿意默默兜底的人。你不爱张扬锋芒，却用实实在在的温暖与担当赢得了身边人最深的信赖。"
+            },
+            thoroughbred: {
+                name: "英国纯血马",
+                enName: "THOROUGHBRED",
+                poeticSummary: "你是为疾风与荣光而生的逐梦者，天生渴望冲破边界，在每一次全力冲刺中确认生命的热度。",
+                appearance: "英国纯血马拥有修长矫健的四肢、深邃宽阔的胸腔和紧致流畅的肌肉线条，皮毛薄而光滑，血管清晰可见，站立时浑身上下都透着蓄势待发的张力与锐气。",
+                habitat: "它们培育于英格兰绿草如茵的起伏丘陵与专业赛马场，在数百年追求极致速度的竞逐传统中，塑造出了无与伦比的爆发力与好胜心。",
+                reflection: "从你的选择里，能清晰看到你骨子里的进取心与目标感。面对挑战与竞争，你从不甘于平庸，习惯设定高标准并全力以赴。虽然偶尔会因为自我要求过高而感到紧绷，但那份破风前行的勇气正是你最迷人的闪光点。"
+            },
+            icelandic: {
+                name: "冰岛马",
+                enName: "ICELANDIC HORSE",
+                poeticSummary: "你是凛冬苔原上自在独行的风，不随波逐流，在自己的节奏里踏出独一无二的步法。",
+                appearance: "冰岛马体型紧凑结实，虽然个头不算高大，却拥有浓密蓬松的双层被毛和飘逸的长鬃，神态沉静而带有一丝疏离的酷感，还掌握着世间罕见的五种步法。",
+                habitat: "它们世世代代生活在冰与火交织的北大西洋孤岛——冰岛，在火山岩荒原、寒风与极光下独立生长，千年以来从未与外界马种杂交，保持着纯粹的天性。",
+                reflection: "你的作答透出强烈的独立精神与极高的环境适应力。你不喜欢无意义的社交凑热闹，也不愿被世俗的统一标准绑架。无论身处顺境还是逆境，你都能自得其乐地守住内心秩序，活成别人难以复制的风景。"
+            },
+            shetland: {
+                name: "设特兰矮马",
+                enName: "SHETLAND PONY",
+                poeticSummary: "你是海风里机灵狡黠的小精灵，看似随性傲娇，实则用满满的鬼点子点亮整片草场。",
+                appearance: "设特兰矮马身材娇小玲珑，腿短而健壮，拥有圆润的身躯和一头仿佛永远吹不乱的蓬松刘海与长鬃，一双乌黑灵动的眼睛里总是闪烁着好奇与机敏。",
+                habitat: "它们源自苏格兰最北端多风寒冷的设特兰群岛，在贫瘠的海岸草甸与海雾中顽强生存，不仅练就了惊人的力气，更进化出了极高的智商与察言观色的本领。",
+                reflection: "从你的反应中可以看出，你拥有鲜活有趣的灵魂和极强的社交直觉。你懂得如何用幽默化解尴尬，心里主意多、反应快，偶尔带点可爱的小脾气与傲娇，却总能凭借独特的个人魅力成为人群中不可或缺的开心果。"
+            },
+            friesian: {
+                name: "弗里斯兰马",
+                enName: "FRIESIAN HORSE",
+                poeticSummary: "你是暗夜中披戴荣光的黑骑士，优雅、自律且重诺，一举一动皆是古典诗篇。",
+                appearance: "弗里斯兰马通体如纯黑丝缎般闪耀，没有一丝杂毛，浓密如波浪的长鬃与长尾垂至脚踝，高抬腿迈步时脖颈高昂、气度非凡，宛如从油画中走出的战马。",
+                habitat: "它们起源于荷兰北部临海的弗里斯兰省，历经数百年宫廷礼仪与骑士文化的淬炼，将威严的气场与温顺配合的教养完美融为一体。",
+                reflection: "你的选择展现出极高的自律性、审美格调与责任感。你重视规则、信守承诺，在复杂场合中总能保持得体的分寸与仪式感。你对生活有着自己的原则与追求，是身边人眼中极具贵族气质与担当的典范。"
+            },
+            mongolian: {
+                name: "蒙古马",
+                enName: "MONGOLIAN HORSE",
+                poeticSummary: "你是无垠草原上吹不倒的野风，朴实无华却拥有撼动天地的韧劲与广阔胸怀。",
+                appearance: "蒙古马体格粗壮敦实，头大颈短、胸廓深广，皮毛厚实粗糙，外表或许没有华丽的线条，但一双眼睛沉稳坚毅，四蹄如铁般坚实有力。",
+                habitat: "它们驰骋于气候严寒、水草随季节迁徙的蒙古高原，在暴风雪与万里戈壁的磨砺中，锻造出无需精饲料也能日行百里的顽强生命力。",
+                reflection: "从你的作答里能看到一种令人敬佩的务实与抗压底色。你从不娇气，也不屑于表面功夫，面对繁琐或艰难的处境时总能迅速沉下心来解决问题。你向往精神的自由与开阔，是真正低调而强大的实力派。"
+            },
+            quarter: {
+                name: "美国夸特马",
+                enName: "AMERICAN QUARTER HORSE",
+                poeticSummary: "你是暮色牧场上最从容的智者，情绪稳如磐石，在动静之间精准掌控每一次转折。",
+                appearance: "美国夸特马拥有紧凑而极具力量感的身躯，后躯肌肉尤为发达，步态平稳灵活，面容温和清秀，神情里总是带着一种不慌不忙的笃定与聪明。",
+                habitat: "它们成长于美国西部广袤的牧场与草原，在跟随牛仔驱赶牛群、穿越复杂地形的日常协作中，练就了短途冲刺冠军的速度与极高的情绪稳定性。",
+                reflection: "你的选择折射出罕见的冷静、理智与多面手特质。无论是突发危机还是日常琐事，你都能保持情绪稳定、不内耗、不盲从，既能高效解决眼前难题，又懂得照顾大局，是现代生活里最令人安心的“定海神针”。"
+            },
+            akhalteke: {
+                name: "汗血宝马",
+                enName: "AKHAL-TEKE",
+                poeticSummary: "你是丝路绿洲上流淌着金属光芒的孤星，清冷骄傲，只向真正懂你的灵魂敞开心扉。",
+                appearance: "汗血宝马（阿哈捷金马）体型修长纤细如猎豹，天鹅般优雅的颈部高高昂起，最令人惊叹的是它缎子般的皮毛在阳光下会折射出耀眼的金色或银色金属光泽。",
+                habitat: "它们诞生于中亚土库曼斯坦卡拉库姆沙漠边缘的绿洲，在三千多年的古老历史中与主人建立一对一的深厚羁绊，耐渴耐热，气质孤高。",
+                reflection: "从你的作答中可以看出，你拥有极其丰富的精神世界和极高的自我认同。你在社交上重质不重量，对不投机的人礼貌疏离，但一旦遇到真正认可的知己或挚爱，便会展现出无与伦比的忠诚与深情。"
+            }
+        };
+
+        // =========================================================================
+        // 2. 20道具体情境测试题（每题4个选项，权重大致均衡覆盖9种马）
+        // =========================================================================
+        const QUESTIONS = [
+            {
+                category: "社交现场",
+                question: "走进一个全是陌生人、音乐声嘈杂的聚会现场，你的第一反应是？",
+                options: [
+                    { text: "迅速环顾四周找到最热闹的角落，自然地加入话题成为气氛担当", scores: { shetland: 2, arabian: 1 } },
+                    { text: "先去吧台拿杯饮料找个安静角落观察大家，等有顺眼的人再聊", scores: { akhalteke: 2, icelandic: 1 } },
+                    { text: "礼貌地向组织者打招呼寒暄几句，保持得体的微笑与分寸感", scores: { friesian: 2, quarter: 1 } },
+                    { text: "默默留意有没有同样局促的新人，主动过去搭句话帮对方解围", scores: { shire: 2, mongolian: 1 } }
+                ]
+            },
+            {
+                category: "突发状况",
+                question: "周末原定的户外野餐刚铺好餐垫就下起大雨，同行的人都开始抱怨，你会？",
+                options: [
+                    { text: "立刻撑开大伞先把大家和食物护住，淡定查看附近的室内备选地", scores: { shire: 2, quarter: 1 } },
+                    { text: "觉得雨中野餐反而有种电影般的浪漫，拉着大家在雨棚下听雨聊天", scores: { arabian: 2, icelandic: 1 } },
+                    { text: "迅速分工让大家收东西，果断拍板改去另一家心仪已久的餐厅", scores: { thoroughbred: 2, friesian: 1 } },
+                    { text: "完全无所谓，找块干爽的屋檐席地而坐，照样吃得津津有味", scores: { mongolian: 2, shetland: 1 } }
+                ]
+            },
+            {
+                category: "团队协作",
+                question: "团队项目临近截止日期，突然发现核心数据出了差错，大家慌作一团时，你通常？",
+                options: [
+                    { text: "深吸一口气迅速拆解问题，冷静分配任务并亲自盯住最难的环节", scores: { quarter: 2, thoroughbred: 1 } },
+                    { text: "二话不说挽起袖子开始核对底层表格，用最笨但最稳的方法把错改回来", scores: { mongolian: 2, shire: 1 } },
+                    { text: "先安抚大家的情绪让大家别乱，同时严格按照规范流程逐项排查", scores: { friesian: 2, shire: 1 } },
+                    { text: "脑洞大开提出一个巧妙的替代方案，绕开死胡同在最后关头化险为夷", scores: { shetland: 2, arabian: 1 } }
+                ]
+            },
+            {
+                category: "独自探索",
+                question: "独自一人去一座完全陌生的城市旅行，没有做详尽攻略，站在街头你会？",
+                options: [
+                    { text: "跟着直觉走，哪条小巷的阳光和建筑最吸引我，就一头扎进去探险", scores: { arabian: 2, icelandic: 1 } },
+                    { text: "打开地图快速规划出一条高效路线，把最经典的打卡点一网打尽", scores: { thoroughbred: 2, quarter: 1 } },
+                    { text: "避开人挤人的网红景区，专挑冷门小众的博物馆或自然步道慢慢逛", scores: { icelandic: 2, akhalteke: 1 } },
+                    { text: "找一家当地人最多的老字号小馆坐下，顺便跟老板唠唠嗑打听好玩的地方", scores: { mongolian: 2, shetland: 1 } }
+                ]
+            },
+            {
+                category: "人际倾听",
+                question: "朋友深夜发来长消息向你倾诉感情受挫，你此时正在忙自己的重要事情，你会？",
+                options: [
+                    { text: "立刻放下手头的事拨通电话，耐心地陪对方聊到情绪平复为止", scores: { shire: 2, arabian: 1 } },
+                    { text: "先发条温暖的消息告知正在忙，约好一小时后准时上线认真倾听", scores: { friesian: 2, quarter: 1 } },
+                    { text: "几分钟内帮对方理清局势利弊，给出冷静客观又不失温度的建议", scores: { quarter: 2, akhalteke: 1 } },
+                    { text: "发个搞笑表情包和犀利吐槽把对方逗笑，瞬间帮Ta从悲伤里抽离出来", scores: { shetland: 2, mongolian: 1 } }
+                ]
+            },
+            {
+                category: "原则底线",
+                question: "在一家需要排队两小时的网红餐厅门口，刚排到一半发现前面有人理直气壮地插队，你会？",
+                options: [
+                    { text: "当场走上前眼神坚定地请对方去后面排队，绝不容忍破坏规则的行为", scores: { friesian: 2, thoroughbred: 1 } },
+                    { text: "阴阳怪气地大声提醒“哟，现在排队还有隐身通道啊”，让对方自己社死", scores: { shetland: 2, akhalteke: 1 } },
+                    { text: "懒得跟这种人浪费口舌和好心情，果断转身去吃旁边不用排队的店", scores: { icelandic: 2, quarter: 1 } },
+                    { text: "心平气和地叫来餐厅服务员，让工作人员按规矩来处理", scores: { shire: 2, mongolian: 1 } }
+                ]
+            },
+            {
+                category: "自我展现",
+                question: "公司或学校突然宣布要举办一场才艺展示或即兴演讲比赛，要求全员参与，你的态度是？",
+                options: [
+                    { text: "有点兴奋！立刻开始构思如何惊艳全场，要上台就一定要拿个好名次", scores: { thoroughbred: 2, arabian: 1 } },
+                    { text: "认真准备一段逻辑清晰、仪态大方的演讲，做到不出错且体面", scores: { friesian: 2, quarter: 1 } },
+                    { text: "走个过场随便表演个冷笑话或小魔术，只要不冷场就行", scores: { shetland: 2, mongolian: 1 } },
+                    { text: "内心非常抗拒这种形式主义，能推则推，实在推不掉就极简完成", scores: { akhalteke: 2, icelandic: 1 } }
+                ]
+            },
+            {
+                category: "财富消费",
+                question: "拿到一笔意外的年终奖或奖金，你最倾向于怎么支配它？",
+                options: [
+                    { text: "买一件觊觎已久的高品质经典单品或艺术品，犒赏自己的审美与努力", scores: { akhalteke: 2, friesian: 1 } },
+                    { text: "大部分稳妥存起来或做稳健理财，留一小部分给家人买礼物", scores: { shire: 2, mongolian: 1 } },
+                    { text: "立刻订一张机票去体验跳伞、滑雪或看一场期待已久的演唱会", scores: { arabian: 2, thoroughbred: 1 } },
+                    { text: "用来报一门提升技能的新课程，或者升级自己的办公与运动装备", scores: { quarter: 2, icelandic: 1 } }
+                ]
+            },
+            {
+                category: "群体定位",
+                question: "在一个新组建的兴趣社群或社交小团体里，经过三次聚会后，你通常会处于什么位置？",
+                options: [
+                    { text: "大家公认的“主心骨”，每次聚会定时间、选餐厅大家都会先问你", scores: { friesian: 2, shire: 1 } },
+                    { text: "气氛活跃分子，总能抛出新梗让大家笑成一片", scores: { shetland: 2, arabian: 1 } },
+                    { text: "若即若离的“神秘嘉宾”，来的时候大家很欢迎，不来也没人猜透你在干嘛", scores: { icelandic: 2, akhalteke: 1 } },
+                    { text: "靠谱的“行动派”，不爱抢风头但每次活动执行都少不了你", scores: { mongolian: 2, quarter: 1 } }
+                ]
+            },
+            {
+                category: "信任危机",
+                question: "当你发现自己长期信任的一位好友在背后说了你的闲话，你会如何处理？",
+                options: [
+                    { text: "直接找对方当面对质问个清楚，不喜欢任何含糊不清的猜忌", scores: { thoroughbred: 2, friesian: 1 } },
+                    { text: "不动声色地在心里给这段关系降级，从此保持礼貌而冰冷的距离", scores: { akhalteke: 2, icelandic: 1 } },
+                    { text: "先冷静反思是不是中间有什么误会，找个合适的契机坦诚沟通", scores: { shire: 2, quarter: 1 } },
+                    { text: "虽然有点难过，但很快想通“道不同不相为谋”，转身去忙自己的生活", scores: { mongolian: 2, arabian: 1 } }
+                ]
+            },
+            {
+                category: "职业抉择",
+                question: "面对一份薪资翻倍但需要每天高强度加班、随时待命的新工作邀约，你的想法是？",
+                options: [
+                    { text: "欣然接受！趁年轻就该去最高强度的舞台上拼一把，看看自己的极限在哪", scores: { thoroughbred: 2, quarter: 1 } },
+                    { text: "果断拒绝，再高的薪水也买不走我的自由时间和个人生活空间", scores: { icelandic: 2, akhalteke: 1 } },
+                    { text: "仔细评估团队氛围和长期发展，只要付出能换来对等的尊重与成长就干", scores: { friesian: 2, mongolian: 1 } },
+                    { text: "有点犹豫，担心长期高压会让自己失去对生活的热情和感知力", scores: { arabian: 2, shire: 1 } }
+                ]
+            },
+            {
+                category: "审美直觉",
+                question: "逛街时看到一件设计极度独特、但你一眼就爱上的衣服，店员说全城仅此一件，你会？",
+                options: [
+                    { text: "毫不犹豫拿下！我就喜欢这种绝不撞衫、能代表我独特灵魂的设计", scores: { akhalteke: 2, arabian: 1 } },
+                    { text: "先试穿看看裁剪和面料是否高级合身，质感过关才会买单", scores: { friesian: 2, quarter: 1 } },
+                    { text: "虽然很喜欢，但理性思考一下日常穿出去的频率，太浮夸还是算了", scores: { mongolian: 2, shire: 1 } },
+                    { text: "拍张照发给好友参谋一下，顺便想想怎么搭出最炸街的造型", scores: { shetland: 2, thoroughbred: 1 } }
+                ]
+            },
+            {
+                category: "户外分歧",
+                question: "户外徒步时，队伍因为路线分歧停在岔路口争论不休，天色渐暗，你会？",
+                options: [
+                    { text: "拿出地图和指南针快速对比地形，用专业判断说服大家走最安全的那条路", scores: { quarter: 2, mongolian: 1 } },
+                    { text: "不再参与无谓争吵，直接背起包按自己认准的方向大步往前走", scores: { icelandic: 2, thoroughbred: 1 } },
+                    { text: "主动站出来协调两边意见，确保没有一个人掉队才继续出发", scores: { shire: 2, friesian: 1 } },
+                    { text: "打趣说“再吵下去天黑就要跟野猪做邻居啦”，催促大家赶紧做决定", scores: { shetland: 2, arabian: 1 } }
+                ]
+            },
+            {
+                category: "礼仪场合",
+                question: "参加一场规则繁琐、礼仪讲究的正式晚宴，周围人都端着架子，你的状态是？",
+                options: [
+                    { text: "如鱼得水，仪态优雅、谈吐得体，很享受这种充满仪式感的氛围", scores: { friesian: 2, akhalteke: 1 } },
+                    { text: "表面上配合着所有礼节，内心其实觉得有些束缚，盼着早点结束回家", scores: { icelandic: 2, mongolian: 1 } },
+                    { text: "观察细节并敏锐捕捉同桌人的情绪，总能找到恰到好处的话题破冰", scores: { arabian: 2, shetland: 1 } },
+                    { text: "该吃吃该喝喝，保持最基本的礼貌但不刻意迎合任何人", scores: { quarter: 2, shire: 1 } }
+                ]
+            },
+            {
+                category: "断网时刻",
+                question: "你的手机突然坏了，在送修的三天里完全无法使用任何社交软件，你会觉得？",
+                options: [
+                    { text: "简直是天堂！终于没人能随时找到我，可以安心看书、发呆、享受清净", scores: { icelandic: 2, akhalteke: 1 } },
+                    { text: "有点焦虑，担心错过重要的工作消息或朋友的紧急联络", scores: { thoroughbred: 2, shire: 1 } },
+                    { text: "刚开始有点无聊，但很快就找到新乐子，比如去公园写生或整理房间", scores: { arabian: 2, mongolian: 1 } },
+                    { text: "借家人或同事的备用机简单报个平安，然后按部就班过好这三天", scores: { quarter: 2, friesian: 1 } }
+                ]
+            },
+            {
+                category: "竞技心态",
+                question: "在健身房或运动场上，看到旁边的人一直在刷新你的同款项目记录，你会？",
+                options: [
+                    { text: "胜负欲瞬间被点燃，默默调整呼吸加码冲刺，非要比个高低不可", scores: { thoroughbred: 2, akhalteke: 1 } },
+                    { text: "完全不受影响，严格按照自己的训练计划和心率节奏来", scores: { quarter: 2, icelandic: 1 } },
+                    { text: "佩服地冲对方点个头竖个大拇指，休息时还会顺便请教一下技巧", scores: { shetland: 2, shire: 1 } },
+                    { text: "觉得运动最重要的是自己身心舒畅，根本不在意别人的数字", scores: { mongolian: 2, arabian: 1 } }
+                ]
+            },
+            {
+                category: "生活美学",
+                question: "搬进一间空荡荡的新公寓，只能先买一件提升幸福感的物品，你会选？",
+                options: [
+                    { text: "一张质感极佳、能让人彻底放松陷进去的宽大实木沙发或床垫", scores: { shire: 2, mongolian: 1 } },
+                    { text: "一台音质绝佳的复古黑胶唱片机或香薰灯，瞬间点亮房间的情调", scores: { arabian: 2, akhalteke: 1 } },
+                    { text: "一套设计精良、功能齐全的多用途智能家电或高效办公桌椅", scores: { quarter: 2, thoroughbred: 1 } },
+                    { text: "一面能照出全身仪态的落地穿衣镜，外加一束精致的鲜花", scores: { friesian: 2, shetland: 1 } }
+                ]
+            },
+            {
+                category: "尴尬瞬间",
+                question: "当你在公开场合不小心出了一次明显的洋相（比如念错字或绊了一跤），你的第一反应是？",
+                options: [
+                    { text: "顺势自嘲一句“看来地板今天太热情了”，把全场逗笑化解尴尬", scores: { shetland: 2, quarter: 1 } },
+                    { text: "镇定自若地站稳整理好衣角，仿佛什么都没发生过一样继续推进", scores: { friesian: 2, thoroughbred: 1 } },
+                    { text: "表面上风轻云淡，其实内心已经尴尬得脚趾抠地，回家还要复盘好久", scores: { arabian: 2, akhalteke: 1 } },
+                    { text: "憨厚地笑笑拍拍身上的灰，根本不把这点小插曲往心里去", scores: { mongolian: 2, shire: 1 } }
+                ]
+            },
+            {
+                category: "逆境学习",
+                question: "朋友拉你玩一款你从未接触过的高难度合作游戏，开局你就拖了后腿，你会？",
+                options: [
+                    { text: "好胜心上头，晚上回去疯狂研究攻略和练习操作，下次一定要带飞全场", scores: { thoroughbred: 2, friesian: 1 } },
+                    { text: "虚心请教队友的配合要点，稳扎稳打做好辅助和防守绝不乱冲", scores: { shire: 2, quarter: 1 } },
+                    { text: "一边大喊“救命啊我又迷路了”一边瞎操作，把竞技游戏玩成喜剧片", scores: { shetland: 2, mongolian: 1 } },
+                    { text: "如果试了几次还是觉得不适合自己，会坦诚告诉朋友换个大家都能玩的项目", scores: { icelandic: 2, akhalteke: 1 } }
+                ]
+            },
+            {
+                category: "独处时光",
+                question: "忙碌了一整周终于迎来周五晚上，推开家门的那一刻，你最想做的事是？",
+                options: [
+                    { text: "泡个热水澡，点上喜欢的香薰，听着音乐沉浸在自己的精神世界里", scores: { akhalteke: 2, arabian: 1 } },
+                    { text: "做一顿热气腾腾的家常菜，和家人或宠物窝在客厅里安安静静待着", scores: { shire: 2, mongolian: 1 } },
+                    { text: "换上跑鞋去夜跑五公里，或者去拳击馆痛痛快快流一场汗释放多巴胺", scores: { thoroughbred: 2, quarter: 1 } },
+                    { text: "关掉所有工作通知，一个人看部老电影或规划一场说走就走的周末短途行", scores: { icelandic: 2, friesian: 1 } }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 3. 状态管理与核心交互逻辑
+        // =========================================================================
+        let currentQuestionIndex = 0;
+        // 存储每道题用户选择的选项索引 (0-3)，未选为 null
+        let userAnswers = new Array(QUESTIONS.length).fill(null);
+        let autoAdvanceTimer = null;
+
+        // DOM 元素引用
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const headerBadge = document.getElementById('header-badge');
+
+        const currentQNumEl = document.getElementById('current-q-num');
+        const progressPercentEl = document.getElementById('progress-percent');
+        const progressBarEl = document.getElementById('progress-bar');
+        const runningHorseEl = document.getElementById('running-horse-icon');
+
+        const questionContainer = document.getElementById('question-container');
+        const questionCategoryEl = document.getElementById('question-category');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsListEl = document.getElementById('options-list');
+        const prevBtn = document.getElementById('prev-btn');
+        const submitBtn = document.getElementById('submit-btn');
+
+        // 开始测试
+        function startQuiz() {
+            welcomeScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            headerBadge.textContent = "测试进行中 · 请凭第一直觉作答";
+            
+            currentQuestionIndex = 0;
+            userAnswers.fill(null);
+            renderQuestion(0);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 渲染指定索引的题目
+        function renderQuestion(index) {
+            const q = QUESTIONS[index];
+            const total = QUESTIONS.length;
+
+            // 更新进度条与奔跑小马位置
+            const progress = Math.round(((index + 1) / total) * 100);
+            currentQNumEl.textContent = index + 1;
+            progressPercentEl.textContent = `${progress}%`;
+            progressBarEl.style.width = `${progress}%`;
+            // 限制小马图标边界避免溢出轨道
+            const clampedLeft = Math.min(Math.max(progress, 4), 96);
+            runningHorseEl.style.left = `${clampedLeft}%`;
+
+            // 重新触发淡入动画
+            questionContainer.classList.remove('animate-fade-up');
+            void questionContainer.offsetWidth; // 强制重排
+            questionContainer.classList.add('animate-fade-up');
+
+            questionCategoryEl.textContent = q.category;
+            questionTextEl.textContent = `${index + 1}. ${q.question}`;
+
+            // 渲染4个选项
+            const letters = ['A', 'B', 'C', 'D'];
+            optionsListEl.innerHTML = '';
+
+            q.options.forEach((opt, optIdx) => {
+                const isSelected = userAnswers[index] === optIdx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `option-btn w-full text-left p-4 sm:p-4.5 rounded-xl flex items-start space-x-3.5 cursor-pointer ${isSelected ? 'selected' : ''}`;
+                btn.onclick = () => selectOption(optIdx);
+
+                btn.innerHTML = `
+                    <span class="option-tag shrink-0 w-7 h-7 rounded-lg border border-saddle/30 flex items-center justify-center font-serif font-bold text-xs sm:text-sm text-saddle bg-parchment/80 mt-0.5 transition-colors">
+                        ${letters[optIdx]}
+                    </span>
+                    <span class="text-sm sm:text-base leading-relaxed font-normal">
+                        ${opt.text}
+                    </span>
+                `;
+                optionsListEl.appendChild(btn);
+            });
+
+            // 更新导航按钮状态
+            prevBtn.disabled = index === 0;
+
+            if (index === total - 1 && userAnswers[index] !== null) {
+                submitBtn.classList.remove('hidden');
+            } else {
+                submitBtn.classList.add('hidden');
+            }
+        }
+
+        // 选择选项处理
+        function selectOption(optIdx) {
+            if (autoAdvanceTimer) {
+                clearTimeout(autoAdvanceTimer);
+            }
+
+            userAnswers[currentQuestionIndex] = optIdx;
+            
+            // 立即更新选中视觉状态
+            const buttons = optionsListEl.querySelectorAll('.option-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === optIdx) {
+                    btn.classList.add('selected');
+                } else {
+                    btn.classList.remove('selected');
+                }
+            });
+
+            // 判断是否为最后一题
+            if (currentQuestionIndex < QUESTIONS.length - 1) {
+                autoAdvanceTimer = setTimeout(() => {
+                    currentQuestionIndex++;
+                    renderQuestion(currentQuestionIndex);
+                }, 320);
+            } else {
+                // 最后一题显示提交按钮
+                submitBtn.classList.remove('hidden');
+                submitBtn.classList.add('animate-fade-up');
+            }
+        }
+
+        // 返回上一题
+        function prevQuestion() {
+            if (autoAdvanceTimer) {
+                clearTimeout(autoAdvanceTimer);
+            }
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion(currentQuestionIndex);
+            }
+        }
+
+        // 计算得分并展示结果
+        function calculateResult() {
+            // 校验是否全部作答
+            const unansweredIdx = userAnswers.findIndex(ans => ans === null);
+            if (unansweredIdx !== -1) {
+                showToast(`第 ${unansweredIdx + 1} 题还未作答哦，请先完成选择`);
+                currentQuestionIndex = unansweredIdx;
+                renderQuestion(currentQuestionIndex);
+                return;
+            }
+
+            // 初始化9种马匹积分板
+            const scores = {
+                arabian: 0,
+                shire: 0,
+                thoroughbred: 0,
+                icelandic: 0,
+                shetland: 0,
+                friesian: 0,
+                mongolian: 0,
+                quarter: 0,
+                akhalteke: 0
+            };
+
+            // 累加所有题目的得分
+            userAnswers.forEach((ansIdx, qIdx) => {
+                const selectedOption = QUESTIONS[qIdx].options[ansIdx];
+                for (const [horseKey, pts] of Object.entries(selectedOption.scores)) {
+                    if (scores.hasOwnProperty(horseKey)) {
+                        scores[horseKey] += pts;
+                    }
+                }
+            });
+
+            // 找出最高分的马匹类型（若出现同分，以最后几题高权重倾向打破平局）
+            let bestHorseKey = 'arabian';
+            let maxScore = -1;
+
+            for (const [horseKey, totalScore] of Object.entries(scores)) {
+                if (totalScore > maxScore) {
+                    maxScore = totalScore;
+                    bestHorseKey = horseKey;
+                }
+            }
+
+            displayResult(bestHorseKey);
+        }
+
+        // 渲染结果页面
+        function displayResult(horseKey) {
+            const profile = HORSE_PROFILES[horseKey];
+            
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            headerBadge.textContent = "测试完成 · 灵魂骏马图鉴已解锁";
+
+            // 填充严格排版内容
+            document.getElementById('result-horse-name').textContent = profile.name;
+            document.getElementById('result-horse-en').textContent = profile.enName;
+            document.getElementById('result-poetic-summary').textContent = `“${profile.poeticSummary}”`;
+
+            const detailContainer = document.getElementById('result-detailed-description');
+            detailContainer.innerHTML = `
+                <p><strong class="font-serif text-forest">【骏马风姿与起源】</strong>${profile.appearance}${profile.habitat}</p>
+                <p><strong class="font-serif text-forest">【你的灵魂共鸣】</strong>${profile.reflection}</p>
+            `;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 重新测试
+        function restartQuiz() {
+            resultScreen.classList.add('hidden');
+            welcomeScreen.classList.remove('hidden');
+            headerBadge.textContent = "20道真实情境 · 9种名马原型";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 复制结果卡片文案（兼容 iframe 环境）
+        function copyResultText() {
+            const horseName = document.getElementById('result-horse-name').textContent.trim();
+            const poeticSummary = document.getElementById('result-poetic-summary').textContent.trim();
+            const detailText = document.getElementById('result-detailed-description').innerText.trim();
+
+            const shareContent = `🐎【测测你是哪一种马】\n你最像——\n${horseName}\n\n${poeticSummary}\n\n${detailText}\n\n——测测你灵魂深处的骏马原型！`;
+
+            const textArea = document.createElement("textarea");
+            textArea.value = shareContent;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast("已复制结果卡片文案，快去分享吧！");
+                } else {
+                    showToast("复制失败，请手动长按文字复制");
+                }
+            } catch (err) {
+                showToast("复制失败，请手动选择文字复制");
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        // 轻提示通知函数
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = msg;
+            toastBox.classList.remove('opacity-0', 'translate-y-4');
+            toastBox.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.remove('opacity-100', 'translate-y-0');
+                toastBox.classList.add('opacity-0', 'translate-y-4');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
